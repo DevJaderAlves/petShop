@@ -1,0 +1,83 @@
+.servicos {
+  padding: 40px 20px;
+  width: 100%;
+  background: linear-gradient(180deg,#ffffff 0%, #f6f9ff 55%, #eefbff 100%);
+  max-width: 1024px;
+  margin: 0 auto;
+  border-radius: 18px;
+}
+
+.wrapper {
+    /* max-width: 1200px; */
+  width: 100%;
+}
+
+.title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  font-weight: 700
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.card {
+  flex: 1 1 calc(25% - 20px); /* 4 cards por linha com espaçamento */
+  background-color: #fff; /* você pode trocar depois */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  border: 1px solid #b0e9fa;
+  box-shadow:0 8px 24px rgba(11,18,32,.05);
+  border-radius: 18px;
+}
+ .card:hover { 
+    transform: translateY(-2px); 
+    box-shadow:0 12px 30px rgba(11,18,32,.12); }
+
+.imgBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.imgBox img {
+  object-fit: cover;
+}
+
+.body {
+  padding: 16px;
+  text-align: center;
+}
+
+.body h3 {
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+.body p {
+  font-size: 1rem;
+  color: #65728a
+}
+
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .card {
+    flex: 1 1 calc(50% - 20px); /* 2 por linha */
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    flex: 1 1 100%; /* 1 por linha */
+  }
+}
+

@@ -1,0 +1,114 @@
+.containerMaximo {
+  max-width: 1024px;
+  width: 100%;
+  margin: 24px auto 40px;
+  padding: 28px;
+  border-radius: 18px;
+  background:
+  radial-gradient(1200px 420px at 8% -12%, #dcd5ff 0%, transparent 58%),
+  linear-gradient(180deg, #eef2ff 0%, #dfe7f0 30%, #d4e2e9 70%, #c7d2da 100%);
+  box-shadow:
+  0 10px 24px rgba(15,23,42,.12),  
+  inset 0 1px 0 rgba(255,255,255,.35); 
+}
+
+
+
+/* Grid principal */
+.containerGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 36px;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Badge “amor & cuidado” */
+.badge{
+  display:inline-block;
+  font-size:.85rem;
+  color:#1f2937;
+  background:#f6f9ff;
+  border:1px solid #dbe3ff;
+  padding:6px 10px;
+  border-radius:999px;
+  margin-bottom:10px;
+}
+
+/* Título + destaque em “num só lugar!” */
+.containerTitulo {
+  font-size: clamp(2.0rem, 4vw, 3rem);
+  line-height: 1.08;
+  margin: 0 0 14px;
+  color: #0f172a;
+}
+/* SOMENTE cor/estilo no trecho destacado */
+.containerTitulo span{
+  background: linear-gradient(90deg,#c9a64a,#e1c46a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* Subtítulo */
+.containerSubtitulo {
+  max-width: 48ch;
+  color:#64748b;
+  margin:0 0 18px;
+}
+
+
+
+/* Card (lado direito) */
+.containerCard {
+  padding: 0;          /* sem padding pra não “comer” a arte */
+  background: linear-gradient(90deg,#e6e8ff,#d8f5ff); 
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+  display: grid;
+  place-items: center;
+}
+
+.containerCard svg{
+  width:100%;
+  height:auto;             /* não distorce o desenho */
+  display:block;
+}
+
+/* Mantém proporção e evita esticar o SVG */
+.cardMedia {
+  width: 100%;
+  background: linear-gradient(90deg, #ede9fe33, #c7f0ff33 70%, #e6f9ff66);
+  aspect-ratio: 3 / 2;     
+  border-radius: 14px;
+  overflow: hidden;           /* arredonda a arte */
+}
+.cardMedia svg {
+  width: 100%;
+  height: auto;               /* importantíssimo pra não distorcer */
+  display: block;
+}
+
+/* HOVER opcional (fica premium) */
+.containerMaximo:hover{
+  box-shadow:
+    0 16px 36px rgba(15,23,42,.16),
+    inset 0 1px 0 rgba(255,255,255,.4);
+  transform: translateY(-1px);
+  transition: .2s ease;
+}
+
+/* Responsivo */
+@media (max-width: 980px){
+  .containerGrid{
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .containerCard{
+    order: 2;                 /* opcional: manter depois do texto */
+    min-height: 300px;        /* um pouco maior no mobile */
+  }
+  .cardMedia { aspect-ratio: 16 / 9; } /* um pouco mais “cinema” no celular */
+}

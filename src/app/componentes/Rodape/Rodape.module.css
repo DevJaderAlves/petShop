@@ -1,0 +1,133 @@
+.footer{
+  margin-top: 56px;
+  background: linear-gradient(180deg,#0b1220 0%, #0a1020 100%);                 /* mesmo mood da seção escura */
+  color: #cdd7ec;
+  border-top: 1px solid rgba(255,255,255,.06);
+  position: relative;
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+}
+
+.inner{
+  padding: 28px 0 34px;
+  display: grid;
+  gap: 20px;
+}
+
+/* linha 1 */
+.brandRow{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+
+.logo{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  color: #e9eefc;
+}
+.logo i{ font-style: normal; }
+
+.btn{
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #e9c66c;                /* douradinho do hero */
+  color: #0b1220;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  box-shadow: 0 6px 18px rgba(233,198,108,.25);
+}
+.btn:hover{ transform: translateY(-1px); filter: brightness(1.03); }
+.btn:active{ transform: translateY(0); }
+
+/* linha 2 — grid */
+.grid{
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 700px){
+  .grid{ grid-template-columns: repeat(3,1fr); }
+}
+
+.card{
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+.card h4{
+  margin: 0 0 8px;
+  color: #eef3ff;
+  font-weight: 800;
+  font-size: .98rem;
+}
+.card p{ margin: 4px 0; color: #b7c1d7; }
+.card ul{ margin: 0; padding: 0; list-style: none; }
+.card li + li{ margin-top: 6px; }
+.card a{
+  color: #cfe9ff;
+  text-decoration: none;
+}
+.card a:hover{ text-decoration: underline; }
+
+/* linha 3 — legal */
+.legal{
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255,255,255,.08);
+  text-align: center;
+  color: #9fb0cc;
+}
+
+/* linha 4 Links*/
+.socialList{
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.iconBtn{
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  color: #cfe9ff;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0,0,0,.25);
+  transition: transform .15s ease, background .15s ease,
+              color .15s ease, box-shadow .15s ease;
+}
+.iconBtn:hover{
+  transform: translateY(-1px);
+  background: #e9c66c;      /* dourado do projeto */
+  color: #0b1220;
+  box-shadow: 0 10px 22px rgba(233,198,108,.35);
+}
+.iconBtn:active{ transform: translateY(0); }
+
+/* garante tamanho dos SVGs do react-icons */
+.iconBtn :global(svg){
+  width: 20px;
+  height: 20px;
+}
+

@@ -1,0 +1,98 @@
+/* WRAP DO TOPO – mesmo look do card hero */
+.containerTopo {
+  max-width: 1024px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 10px 16px;
+
+  background: #eef2ff;                      /* mesma base do card */
+  border-radius: 18px;                      /* raio igual */
+  box-shadow:
+    0 6px 14px rgba(15,23,42,.06),          /* sombra externa suave */
+    inset 0 1px 0 rgba(255,255,255,.40);    /* brilho bem sutil */
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  position: sticky; top: 12px;         /* cola com respiro do topo */
+  z-index: 50;
+}
+
+/* LOGO + TÍTULO (esquerda) */
+.containerLogo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.logo { font-size: 28px; }
+.containerLogo h1 {
+  font-size: 20px;
+  color: #1f2937;
+  margin: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+/* LINKS (direita – desktop) */
+.containerLinks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.containerLinks a {
+  color: #1f2937;
+  text-decoration: none;
+  font-weight: 500;
+}
+.containerLinks a:hover { text-decoration: underline; }
+
+/* HAMBURGUER (mobile) */
+.menuBar {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .containerTopo { position: relative; }
+
+  .menuBar { display: inline-flex; }
+
+  /* dropdown ocupa a largura do topo e herda o mesmo visual */
+  .containerLinks {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+
+    display: none;                 /* fechado por padrão */
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    background: #eef2ff;           /* mesma cor do topo */
+    border-radius: 0 0 18px 18px;  /* continua o mesmo raio */
+    padding: 12px 16px;
+    box-shadow: 0 10px 22px rgba(15,23,42,.08);
+    z-index: 10;
+  }
+
+  .linksAberto {
+    display: flex;
+    animation: deslize .18s ease-out;
+  }
+
+  @keyframes deslize {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
+
